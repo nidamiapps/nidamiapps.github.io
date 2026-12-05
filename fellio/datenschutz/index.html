@@ -56,11 +56,12 @@ E-Mail: <a href="mailto:[E-MAIL]">[E-MAIL]</a></p>
 <h2>2. Daten, die nur auf deinem Gerät bleiben</h2>
 <p>Alles, was du in Fellio erfasst, wird in einer Datenbank auf deinem Gerät gespeichert: Angaben zu deinen Tieren, Impfungen, Termine, Erinnerungen, Fütterungspläne, Gewicht, Tagebuch, Kosten, Fotos und Dokumente. Wir haben darauf keinen Zugriff.</p>
 <ul>
-  <li><strong>Erinnerungen</strong> sind lokale Mitteilungen deines Geräts. Sie laufen nicht über unsere Server.</li>
+  <li><strong>Erinnerungen</strong> sind lokale Mitteilungen deines Geräts. Sie laufen nicht über unsere Server. Damit Erinnerungen auch ankommen, wenn du die App länger nicht öffnest, plant die App sie gelegentlich im Hintergrund neu (ohne Datenübertragung). Auf Android kannst du Fellio zusätzlich erlauben, Medikamente zur genauen Minute zu melden («Wecker und Erinnerungen»).</li>
   <li><strong>Fotos und Kamera:</strong> Nur wenn du ein Bild auswählst oder aufnimmst, fragt die App nach der Berechtigung. Fotos und Dokument-Dateien bleiben auf deinem Gerät. Nur wenn du die Cloud-Sicherung nutzt, werden sie dort mitgesichert (siehe Abschnitt 3).</li>
   <li><strong>Impfpass lesen:</strong> Wenn du den Impfpass fotografierst, erkennt die App den Text direkt auf deinem Gerät (Android: Google ML Kit über die Google Play-Dienste, iPhone: Apple Vision). Foto und Text werden dabei nicht an uns oder an Google gesendet. Google ML Kit übermittelt technische Nutzungs- und Diagnosedaten an Google (z. B. Gerätemodell, Android-Version, App-Version, Bildgrösse, Dauer, Fehlercodes), verschlüsselt und ohne Weitergabe an Dritte. Siehe <a href="https://developers.google.com/ml-kit/android-data-disclosure">Angaben von Google zu ML Kit</a>.</li>
   <li><strong>Widget auf dem Startbildschirm:</strong> Wenn du das Widget «Fellio: Heute» hinzufügst, zeigt es die offenen Aufgaben des Tages mit dem Namen deines Tiers an. Die Angaben bleiben auf dem Gerät, sind aber für alle sichtbar, die deinen Startbildschirm sehen.</li>
   <li><strong>Notfall-Bereich</strong> (Erste Hilfe, Giftliste, Notfallnummern, Notfallpass) funktioniert ohne Internet.</li>
+  <li><strong>Komplett-Archiv:</strong> Du kannst alle Daten mit Fotos und Dokumenten als ZIP-Datei speichern und wieder einlesen. Das Archiv entsteht auf deinem Gerät und wird nur weitergegeben, wenn du es selbst teilst oder speicherst (z. B. in deinem eigenen Cloud-Speicher).</li>
   <li><strong>PDF-Haustierpass, Vermisst-Plakat und Exporte</strong> werden auf deinem Gerät erstellt. Sie werden nur weitergegeben, wenn du sie selbst über die Teilen-Funktion deines Geräts versendest.</li>
   <li><strong>Geräte-Sicherung:</strong> Je nach Einstellung deines Geräts kann Android oder iOS die App-Daten in deine eigene Geräte-Sicherung (z. B. Google-Konto oder iCloud) aufnehmen. Dafür gelten die Bedingungen von Google bzw. Apple.</li>
 </ul>
@@ -76,7 +77,7 @@ E-Mail: <a href="mailto:[E-MAIL]">[E-MAIL]</a></p>
 <p><strong>Zweck:</strong> Konto bereitstellen, Bestätigungs-E-Mail senden, Daten sichern und auf ein anderes Gerät übertragen.<br>
 <strong>Rechtsgrundlage (DSGVO):</strong> Vertragserfüllung (Art. 6 Abs. 1 lit. b).<br>
 <strong>Anbieter:</strong> Supabase Inc., USA. Die Daten liegen auf Servern in der EU. Jede Person sieht nur ihre eigene Sicherung und ihre eigenen Dateien (Zugriffsschutz auf Datenbank- und Speicherebene). Die Übertragung ist verschlüsselt.<br>
-<strong>Speicherdauer:</strong> bis du dein Konto löschst. Eine neue Sicherung ersetzt jeweils die alte. Dateien, die du auf dem Gerät gelöscht hast, werden bei der nächsten Sicherung auch in der Cloud gelöscht.</p>
+<strong>Speicherdauer:</strong> bis du dein Konto löschst. Jede Sicherung wird als eigener Stand gespeichert. Wir bewahren automatisch die 3 neuesten Stände auf, dazu je einen pro Tag der letzten 7 Tage und je einen pro Woche der letzten 5 Wochen; ältere Stände werden beim nächsten Sichern gelöscht. Fotos und Dokumente, die kein aufbewahrter Stand mehr braucht, werden frühestens einen Tag nach dem Hochladen gelöscht. Pro Konto stehen bis zu 2 GB für Fotos und Dokumente zur Verfügung.</p>
 
 <h3 id="teilen">Teilen mit Familie und Tiersitter</h3>
 <p>Wenn du deine Tiere teilst (Teil von Fellio Premium), legen wir in der Cloud eine <strong>Kopie</strong> folgender Angaben ab, damit die eingeladenen Personen sie sehen: Name, Tierart, Rasse, Geburtsdatum, Chipnummer, Allergien, Tierarzt (Name und Telefon), Versicherung, Notfall-Hinweise und Notizen der Tiere, offene Erinnerungen sowie Fütterungs- und Medikamentenplan. <strong>Nicht geteilt</strong> werden Tagebuch, Gewichtsverlauf, Dokumente und Fotos.<br>
@@ -100,32 +101,39 @@ Du kannst die Löschung auch per E-Mail an <a href="mailto:[E-MAIL]">[E-MAIL]</a
 
 <h2>5. «In der Nähe» (Tierärzte, Notdienste, Hundewiesen)</h2>
 <p>Nur wenn du diese Funktion nutzt und es erlaubst, fragt die App nach deinem Standort (nur während der Nutzung, nie im Hintergrund). Der Standort wird nicht gespeichert. Für die Suche wird nur eine <strong>ungefähre Position (auf etwa 100 m gerundet)</strong> an öffentliche Server von <strong>OpenStreetMap (Overpass-Schnittstelle)</strong> in Europa gesendet, zurzeit overpass-api.de, overpass.private.coffee und overpass.kumi.systems. Diese Server erhalten dabei technisch auch deine IP-Adresse.</p>
-<p>[NUR FALLS DIE KARTE AKTIV IST:] Für die Kartenansicht nutzt die App auf Android die Karte von <strong>Google Maps</strong> (Google Ireland Ltd. / Google LLC, USA). Google erhält dabei technische Daten wie IP-Adresse, Geräteangaben und den angezeigten Kartenausschnitt. Es gilt die <a href="https://policies.google.com/privacy?hl=de">Datenschutzerklärung von Google</a>.</p>
+<p>Auf dem iPhone zeigt die App die Ergebnisse zusätzlich auf einer Karte von <strong>Apple Karten</strong>. Apple erhält dabei technische Daten wie IP-Adresse und den angezeigten Kartenausschnitt. Auf Android zeigt die App die Ergebnisse als Liste.</p>
 <p>Wenn du eine Route öffnest, wird deine Karten-App (z. B. Google Maps, Apple Karten) oder die Webseite von OpenStreetMap geöffnet. Dort gelten deren Bedingungen.</p>
 <p><strong>Rechtsgrundlage (DSGVO):</strong> deine Einwilligung über die Standort-Berechtigung (Art. 6 Abs. 1 lit. a). Du kannst sie jederzeit in den Geräte-Einstellungen widerrufen.</p>
 
-<h2>6. Was wir nicht tun</h2>
+<h2>6. Updates der App und Fehlerberichte</h2>
+<p><strong>Updates:</strong> Beim Start prüft die App, ob eine Fehlerbehebung bereitsteht, und lädt sie gegebenenfalls herunter. Dafür nutzen wir den Dienst <strong>Expo Application Services</strong> (650 Industries, Inc., USA). Übermittelt werden technische Angaben (IP-Adresse, Betriebssystem, App-Version, Update-Kanal), keine Inhalte aus der App.<br>
+<strong>Rechtsgrundlage (DSGVO):</strong> berechtigtes Interesse an einer sicheren und funktionierenden App (Art. 6 Abs. 1 lit. f).</p>
+<p><strong>Fehlerberichte:</strong> Falls in der App aktiviert (sichtbar unter <em>Mehr → Recht → Fehlerberichte senden</em>), sendet die App bei einem Absturz einen technischen Bericht an <strong>Sentry</strong> (Functional Software, Inc., USA; Datenstandort EU): Fehlerart, Programmstelle, App-Version, Gerätetyp, Betriebssystem und die zuletzt geöffneten Bildschirme (ohne Inhalte). Namen, Tierdaten, Texte, Fotos, Dokumente, Standort, E-Mail-Adresse und IP-Adresse werden vor dem Senden entfernt bzw. nicht gespeichert. Du kannst die Fehlerberichte dort jederzeit ausschalten.<br>
+<strong>Rechtsgrundlage (DSGVO):</strong> berechtigtes Interesse an einer fehlerfreien App (Art. 6 Abs. 1 lit. f).<br>
+<strong>Speicherdauer:</strong> höchstens 90 Tage.</p>
+
+<h2>7. Was wir nicht tun</h2>
 <ul>
   <li>keine Werbung und keine Werbe-ID,</li>
   <li>kein Tracking über andere Apps oder Webseiten hinweg,</li>
-  <li>keine Analyse- oder Statistik-Werkzeuge in der App,</li>
+  <li>keine Analyse- oder Statistik-Werkzeuge in der App (Fehlerberichte siehe Abschnitt 6),</li>
   <li>kein Verkauf oder Vermieten deiner Daten.</li>
 </ul>
 
-<h2>7. Datenübermittlung ins Ausland</h2>
-<p>Einige Anbieter haben ihren Sitz in den USA (Supabase, RevenueCat, Google, Apple). Die Cloud-Sicherung liegt auf Servern in der EU. Soweit Daten in die USA oder andere Länder ohne angemessenes Datenschutzniveau gelangen können, stützen wir uns auf die Standardvertragsklauseln der EU-Kommission (vom EDÖB anerkannt) bzw. auf das EU-US- und Swiss-US Data Privacy Framework, sofern der Anbieter dafür zertifiziert ist.</p>
+<h2>8. Datenübermittlung ins Ausland</h2>
+<p>Einige Anbieter haben ihren Sitz in den USA (Supabase, RevenueCat, Expo, Sentry, Google, Apple). Die Cloud-Sicherung liegt auf Servern in der EU. Soweit Daten in die USA oder andere Länder ohne angemessenes Datenschutzniveau gelangen können, stützen wir uns auf die Standardvertragsklauseln der EU-Kommission (vom EDÖB anerkannt) bzw. auf das EU-US- und Swiss-US Data Privacy Framework, sofern der Anbieter dafür zertifiziert ist.</p>
 
-<h2>8. Sicherheit</h2>
+<h2>9. Sicherheit</h2>
 <p>Alle Verbindungen zu Servern sind verschlüsselt (HTTPS/TLS). In der Cloud sieht jede Person nur ihre eigenen Daten. Zugangsschlüssel für Dienste stehen nicht im App-Code.</p>
 
-<h2>9. Kinder</h2>
+<h2>10. Kinder</h2>
 <p>Fellio richtet sich nicht an Kinder unter 16 Jahren. Wir bearbeiten nicht wissentlich Daten von Kindern. Ein Konto sollen Kinder nur mit Zustimmung der Eltern erstellen.</p>
 
-<h2>10. Deine Rechte</h2>
+<h2>11. Deine Rechte</h2>
 <p>Du hast das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Bearbeitung, Datenherausgabe bzw. Datenübertragbarkeit sowie Widerspruch. Eine Einwilligung kannst du jederzeit widerrufen. Schreib uns dafür an <a href="mailto:[E-MAIL]">[E-MAIL]</a>.</p>
 <p>Du kannst dich bei einer Aufsichtsbehörde beschweren: in der Schweiz beim Eidgenössischen Datenschutz- und Öffentlichkeitsbeauftragten (EDÖB, <a href="https://www.edoeb.admin.ch">www.edoeb.admin.ch</a>), in der EU bei der Behörde deines Wohnsitzlandes.</p>
 
-<h2>11. Änderungen</h2>
+<h2>12. Änderungen</h2>
 <p>Wenn sich die App ändert (zum Beispiel neue Funktionen), passen wir diese Erklärung an. Es gilt die jeweils aktuelle Fassung auf dieser Seite.</p>
 </section>
 
@@ -150,11 +158,12 @@ Email: <a href="mailto:[E-MAIL]">[E-MAIL]</a></p>
 <h2>2. Data that stays on your device</h2>
 <p>Everything you enter in Fellio is stored in a database on your device: details of your pets, vaccinations, appointments, reminders, feeding plans, weight, diary, costs, photos and documents. We have no access to it.</p>
 <ul>
-  <li><strong>Reminders</strong> are local notifications on your device. They do not pass through our servers.</li>
+  <li><strong>Reminders</strong> are local notifications on your device. They do not pass through our servers. So that reminders still arrive when you have not opened the app for a while, the app occasionally re-plans them in the background (no data is transmitted). On Android you can additionally allow Fellio to notify medication at the exact minute (“Alarms &amp; reminders”).</li>
   <li><strong>Photos and camera:</strong> the app only asks for permission when you choose or take a picture. Photos and document files stay on your device. Only if you use the cloud backup are they backed up there too (see section 3).</li>
   <li><strong>Reading the vaccination record:</strong> when you photograph the vaccination record, the app recognises the text directly on your device (Android: Google ML Kit via Google Play services, iPhone: Apple Vision). The photo and text are not sent to us or to Google. Google ML Kit sends technical usage and diagnostic data to Google (e.g. device model, Android version, app version, image size, latency, error codes), encrypted and not shared with third parties. See <a href="https://developers.google.com/ml-kit/android-data-disclosure">Google’s ML Kit disclosure</a>.</li>
   <li><strong>Home screen widget:</strong> if you add the “Fellio: Today” widget, it shows the day’s open tasks with your pet’s name. The data stays on the device but is visible to anyone who sees your home screen.</li>
   <li><strong>Emergency section</strong> (first aid, poison list, emergency numbers, emergency pass) works offline.</li>
+  <li><strong>Complete archive:</strong> you can save all data including photos and documents as a ZIP file and read it back in. The archive is created on your device and is only passed on if you share or save it yourself (e.g. in your own cloud storage).</li>
   <li><strong>Pet passport PDF, lost-pet poster and exports</strong> are created on your device. They are only passed on if you share them yourself using your device’s share function.</li>
   <li><strong>Device backup:</strong> depending on your device settings, Android or iOS may include the app data in your own device backup (e.g. Google account or iCloud). Google’s or Apple’s terms apply.</li>
 </ul>
@@ -170,7 +179,7 @@ Email: <a href="mailto:[E-MAIL]">[E-MAIL]</a></p>
 <p><strong>Purpose:</strong> provide the account, send the confirmation email, back up your data and move it to another device.<br>
 <strong>Legal basis (GDPR):</strong> performance of a contract (Art. 6(1)(b)).<br>
 <strong>Provider:</strong> Supabase Inc., USA. The data is stored on servers in the EU. Each person can only see their own backup and files (access control at database and storage level). Transfers are encrypted.<br>
-<strong>Retention:</strong> until you delete your account. Each new backup replaces the previous one. Files you deleted on your device are also deleted from the cloud with the next backup.</p>
+<strong>Retention:</strong> until you delete your account. Each backup is stored as a separate version. We automatically keep the 3 newest versions, plus one per day for the last 7 days and one per week for the last 5 weeks; older versions are deleted with the next backup. Photos and documents that no kept version needs any more are deleted at the earliest one day after upload. Each account has up to 2 GB for photos and documents.</p>
 
 <h3 id="sharing">Sharing with family and pet sitters</h3>
 <p>If you share your pets (part of Fellio Premium), we store a <strong>copy</strong> of the following in the cloud so that invited people can see it: your pets’ name, species, breed, date of birth, microchip number, allergies, vet (name and phone), insurance, emergency notes and notes, open reminders and the feeding and medication plan. Diary, weight history, documents and photos are <strong>not shared</strong>.<br>
@@ -194,32 +203,39 @@ You can also request deletion by email to <a href="mailto:[E-MAIL]">[E-MAIL]</a>
 
 <h2>5. “Nearby” (vets, emergency services, dog parks)</h2>
 <p>Only when you use this feature and allow it, the app asks for your location (only while in use, never in the background). Your location is not stored. For the search, only an <strong>approximate position (rounded to about 100 m)</strong> is sent to public <strong>OpenStreetMap (Overpass API)</strong> servers in Europe, currently overpass-api.de, overpass.private.coffee and overpass.kumi.systems. These servers technically also receive your IP address.</p>
-<p>[ONLY IF THE MAP IS ACTIVE:] For the map view on Android, the app uses <strong>Google Maps</strong> (Google Ireland Ltd. / Google LLC, USA). Google receives technical data such as IP address, device details and the map area shown. <a href="https://policies.google.com/privacy?hl=en">Google’s Privacy Policy</a> applies.</p>
+<p>On iPhone, the app also shows the results on an <strong>Apple Maps</strong> map. Apple receives technical data such as IP address and the map area shown. On Android, the app shows the results as a list.</p>
 <p>If you open directions, your maps app (e.g. Google Maps, Apple Maps) or the OpenStreetMap website opens. Their terms apply there.</p>
 <p><strong>Legal basis (GDPR):</strong> your consent via the location permission (Art. 6(1)(a)). You can withdraw it at any time in your device settings.</p>
 
-<h2>6. What we don’t do</h2>
+<h2>6. App updates and error reports</h2>
+<p><strong>Updates:</strong> when starting, the app checks whether a bug fix is available and downloads it if so. For this we use <strong>Expo Application Services</strong> (650 Industries, Inc., USA). Technical details are transmitted (IP address, operating system, app version, update channel), no content from the app.<br>
+<strong>Legal basis (GDPR):</strong> legitimate interest in a secure, working app (Art. 6(1)(f)).</p>
+<p><strong>Error reports:</strong> if enabled in the app (visible under <em>More → Legal → Send error reports</em>), the app sends a technical report to <strong>Sentry</strong> (Functional Software, Inc., USA; data stored in the EU) when it crashes: error type, code location, app version, device type, operating system and the most recently opened screens (without content). Names, pet data, texts, photos, documents, location, email address and IP address are removed before sending or not stored. You can turn error reports off there at any time.<br>
+<strong>Legal basis (GDPR):</strong> legitimate interest in an error-free app (Art. 6(1)(f)).<br>
+<strong>Retention:</strong> at most 90 days.</p>
+
+<h2>7. What we don’t do</h2>
 <ul>
   <li>no ads and no advertising ID,</li>
   <li>no tracking across other apps or websites,</li>
-  <li>no analytics or statistics tools in the app,</li>
+  <li>no analytics or statistics tools in the app (for error reports see section 6),</li>
   <li>no selling or renting of your data.</li>
 </ul>
 
-<h2>7. International transfers</h2>
-<p>Some providers are based in the USA (Supabase, RevenueCat, Google, Apple). The cloud backup is stored on servers in the EU. Where data may reach the USA or other countries without an adequate level of protection, we rely on the European Commission’s Standard Contractual Clauses (recognised by the Swiss FDPIC) or on the EU-US and Swiss-US Data Privacy Framework where the provider is certified.</p>
+<h2>8. International transfers</h2>
+<p>Some providers are based in the USA (Supabase, RevenueCat, Expo, Sentry, Google, Apple). The cloud backup is stored on servers in the EU. Where data may reach the USA or other countries without an adequate level of protection, we rely on the European Commission’s Standard Contractual Clauses (recognised by the Swiss FDPIC) or on the EU-US and Swiss-US Data Privacy Framework where the provider is certified.</p>
 
-<h2>8. Security</h2>
+<h2>9. Security</h2>
 <p>All connections to servers are encrypted (HTTPS/TLS). In the cloud, each person can only see their own data. Access keys for services are not stored in the app code.</p>
 
-<h2>9. Children</h2>
+<h2>10. Children</h2>
 <p>Fellio is not directed at children under 16. We do not knowingly process children’s data. Children should only create an account with their parents’ consent.</p>
 
-<h2>10. Your rights</h2>
+<h2>11. Your rights</h2>
 <p>You have the right to access, rectification, erasure, restriction of processing, data portability and to object. You can withdraw consent at any time. Just write to <a href="mailto:[E-MAIL]">[E-MAIL]</a>.</p>
 <p>You can complain to a supervisory authority: in Switzerland the Federal Data Protection and Information Commissioner (FDPIC, <a href="https://www.edoeb.admin.ch">www.edoeb.admin.ch</a>), in the EU the authority of your country of residence.</p>
 
-<h2>11. Changes</h2>
+<h2>12. Changes</h2>
 <p>If the app changes (for example new features), we will update this policy. The current version on this page applies.</p>
 </section>
 </main>
